@@ -25,7 +25,7 @@ public static BookingTab bookingTabInstance;
 
         manager = new HotelManager();
 
-        // TabPane - tabs are hidden, sidebar controls navigation
+        
         TabPane tabPane = new TabPane();
         tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);
         tabPane.setTabMaxHeight(0);
@@ -48,12 +48,12 @@ Tab bookingTab = new Tab("Booking", bookingTabInstance);
     billing
 );
 
-        // ── Sidebar ──────────────────────────────
+        
         VBox sidebar = new VBox(4);
         sidebar.getStyleClass().add("sidebar");
         sidebar.setPadding(new Insets(24, 12, 24, 12));
 
-        // App name at top of sidebar
+
         Label appName = new Label("Hotel MS");
         appName.setStyle(
             "-fx-text-fill: #f1f5f9;" +
@@ -87,25 +87,25 @@ sidebar.getChildren().addAll(
     bookBtn, billBtn
 );
 
-        // ── Navigation with active highlight ─────
+        
         for (int i = 0; i < allBtns.length; i++) {
             final int index = i;
             final Button btn = allBtns[i];
             btn.setOnAction(e -> {
-                // Remove active from all
+                
                 for (Button b : allBtns) {
                     b.getStyleClass().remove("sidebar-active");
                 }
-                // Add active to clicked
+                
                 btn.getStyleClass().add("sidebar-active");
                 tabPane.getSelectionModel().select(index);
             });
         }
 
-        // Set dashboard as active by default
+       
         dashBtn.getStyleClass().add("sidebar-active");
 
-        // ── Root Layout ───────────────────────────
+        
         BorderPane root = new BorderPane();
         root.setLeft(sidebar);
         root.setCenter(tabPane);
@@ -139,8 +139,7 @@ primaryStage.show();
 
     public static Scene createMainScene(Stage stage) {
 
-    // COPY EVERYTHING inside start() AFTER manager initialization
-    // (except primaryStage.show())
+    
 
     TabPane tabPane = new TabPane();
     tabPane.setTabClosingPolicy(TabPane.TabClosingPolicy.UNAVAILABLE);

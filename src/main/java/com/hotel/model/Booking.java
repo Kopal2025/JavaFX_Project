@@ -124,5 +124,15 @@ public String generateInvoice() {
                 + " | Room " + room.getRoomNumber()
                 + " | ₹" + getGrandTotal();
     }
+
+    private String paymentMethod;
+
+public void setPaymentMethod(String paymentMethod) {
+    this.paymentMethod = paymentMethod;
+}
+
+public String getPaymentMethod() {
+    return paymentMethod;
+}
 }
 

@@ -8,6 +8,7 @@ import javafx.geometry.Insets;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 import java.time.LocalDate;
+import com.hotel.model.Booking;
 
 public class BookingTab extends BorderPane {
 
@@ -23,6 +24,8 @@ public class BookingTab extends BorderPane {
         this.manager = manager;
         setupUI();
     }
+
+    private ComboBox<String> paymentBox;
 
     private void setupUI() {
         setPadding(new Insets(20));
@@ -46,6 +49,11 @@ public class BookingTab extends BorderPane {
         checkOut = new DatePicker();
         checkOut.setPromptText("Check-out Date");
         checkOut.setPrefWidth(300);
+
+        paymentBox = new ComboBox<>();
+paymentBox.getItems().addAll("Cash", "Card", "UPI");
+paymentBox.setPromptText("Select Payment Method");
+paymentBox.setPrefWidth(300);
 
         priceLabel = new Label("Estimated: Rs 0");
         priceLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #4f46e5;");
@@ -86,7 +94,7 @@ title.getStyleClass().add("page-title");
 Label subtitle = new Label("Book and manage room reservations");
 subtitle.getStyleClass().add("page-subtitle");
 
-// ── FORM CARD ─────────────────────────
+
 VBox formCard = new VBox(12);
 formCard.getStyleClass().add("card");
 
@@ -96,12 +104,13 @@ formCard.getChildren().addAll(
         customerBox,
         checkIn,
         checkOut,
+        paymentBox,
         priceLabel,
         buttonBox,
         messageLabel
 );
 
-// ── MAIN LAYOUT ───────────────────────
+
 root.getChildren().addAll(
         title,
         subtitle,
@@ -142,6 +151,11 @@ setCenter(root);
         }
 
         String result = manager.bookRoom(room.getRoomNumber(), customer, in, out);
+       
+Booking latest = manager.getAllBookings()
+        .get(manager.getAllBookings().size() - 1);
+
+latest.setPaymentMethod(paymentBox.getValue());
         
         if (result.startsWith("SUCCESS")) {
             messageLabel.setText("Booking successful!");
@@ -159,30 +173,34 @@ MainApp.billingTab.refresh();
     }
 
     private void doCheckout() {
-        Room room = roomBox.getValue();
-        if (room == null) {
-            messageLabel.setText("Select a room to checkout!");
-            return;
-        }
-        
-        String result = manager.checkout(room.getRoomNumber());
-        
-        if (result.startsWith("SUCCESS")) {
-            messageLabel.setText("Checkout successful!");
-            Alert alert = new Alert(Alert.AlertType.INFORMATION);
-            alert.setTitle("Invoice");
-            alert.setContentText(result.substring(8));
-            alert.showAndWait();
-            roomBox.getItems().clear();
-roomBox.setItems(FXCollections.observableArrayList(manager.getAllRooms()));
-MainApp.dashboardTab.refresh();
-MainApp.billingTab.refresh();
-MainApp.roomTabInstance.refreshTable();
-clearForm();
-        } else {
-            messageLabel.setText(result);
-        }
+    Room room = roomBox.getValue();
+    if (room == null) {
+        messageLabel.setText("Select a room to checkout!");
+        return;
     }
+    
+    String result = manager.checkout(room.getRoomNumber());
+    
+    if (result.startsWith("SUCCESS")) {
+        messageLabel.setText("Checkout successful!");
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Invoice");
+        alert.setContentText(result.substring(8));
+        alert.showAndWait();
+        
+        
+        refreshBoxes();
+        clearForm();
+        
+       
+        MainApp.roomTabInstance.refreshTable();
+        MainApp.dashboardTab.refresh();
+        MainApp.billingTab.refresh();
+        
+    } else {
+        messageLabel.setText(result);
+    }
+}
 
     private void clearForm() {
         roomBox.setValue(null);

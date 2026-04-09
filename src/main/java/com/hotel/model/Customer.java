@@ -16,7 +16,7 @@ public class Customer implements Serializable {
     public Customer(String name, String phone, String email, String address) {
         this.customerId = ++idCounter;
         this.name = name;
-        this.phone = phone;
+        setPhone(phone);
         this.email = email;
         this.address = address;
     }

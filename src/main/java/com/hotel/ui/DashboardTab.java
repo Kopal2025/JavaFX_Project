@@ -24,10 +24,10 @@ private Label bookedLabel;
     public DashboardTab(HotelManager manager) {
         this.manager = manager;
 
-        setCenter(buildUI()); // 🚨 ONLY UI ATTACH HERE
+        setCenter(buildUI()); 
     }
 
-    // 🔥 YOUR FULL UI (FIXED STRUCTURE)
+   
     private VBox buildUI() {
 
         VBox root = new VBox(20);
@@ -40,7 +40,7 @@ private Label bookedLabel;
         Label subtitle = new Label("Real-time hotel performance metrics");
         subtitle.getStyleClass().add("page-subtitle");
 
-        // ── Stats Row ───────────────────────
+       
         HBox statsRow = new HBox(20);
         statsRow.setAlignment(Pos.CENTER_LEFT);
 
@@ -75,10 +75,10 @@ HBox.setHgrow(bookingsCard, Priority.ALWAYS);
 statsRow.setFillHeight(true);
 
 
-        // ── Occupancy ───────────────────────
+        
         VBox occupancyBox = createOccupancyCard();
 
-        // ── Charts ──────────────────────────
+       
         HBox chartsRow = new HBox(20);
         chartsRow.getStyleClass().add("card");
 chartsRow.setPadding(new Insets(20));
@@ -90,7 +90,7 @@ chartsRow.setPadding(new Insets(20));
         HBox.setHgrow(pieChart, Priority.ALWAYS);
         HBox.setHgrow(revenueBreakdown, Priority.ALWAYS);
 
-        // ── Recent Bookings ─────────────────
+        
         VBox recentBox = createRecentBookingsBox();
 
         setupAutoRefresh(revenueLabel, occupancyBox);
@@ -106,7 +106,7 @@ chartsRow.setPadding(new Insets(20));
         return root;
     }
 
-    // ── CARDS ─────────────────────────────
+   
 
     private VBox makeStatCard(String icon, String number, String label, String accentClass) {
         VBox card = new VBox(8);
@@ -162,7 +162,7 @@ private PieChart createRoomTypeChart() {
     PieChart chart = new PieChart();
     chart.setTitle("Room Type Distribution");
     
-    // FIX: Count rooms by type correctly
+    
     java.util.Map<String, Long> typeCount = new java.util.HashMap<>();
     for (Room r : manager.getAllRooms()) {
         String type = r.getRoomType().getDisplayName();
@@ -197,7 +197,7 @@ private VBox createRevenueBreakdown() {
         return box;
     }
     
-    // Sort by revenue (highest first)
+   
     java.util.List<java.util.Map.Entry<String, Double>> list = 
         new java.util.ArrayList<>(revenueMap.entrySet());
     list.sort((a, b) -> Double.compare(b.getValue(), a.getValue()));
@@ -259,7 +259,7 @@ private VBox createRecentBookingsBox() {
     
     ScrollPane scroll = new ScrollPane(box);
 scroll.setFitToWidth(true);
-scroll.setPrefHeight(700); // adjust height if needed
+scroll.setPrefHeight(700); 
 
 return new VBox(scroll);
 }
@@ -267,7 +267,6 @@ return new VBox(scroll);
     public void setupAutoRefresh(Label revenueLabel, VBox occupancyBox) {
         refreshTimer = new Timeline(new KeyFrame(Duration.seconds(1), e -> {
 
-    // ✅ YOUR DEBUG / UPDATE GOES HERE
     System.out.println("Rooms: " + manager.getAllRooms().size());
     System.out.println("Bookings: " + manager.getAllBookings().size());
 

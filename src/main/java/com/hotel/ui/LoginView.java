@@ -23,7 +23,7 @@ public Scene getScene() {
 
     BorderPane root = new BorderPane();
 
-    // 🔥 LEFT SIDE (same style as your app)
+
     VBox left = new VBox(10);
     left.setPadding(new Insets(40));
     left.setPrefWidth(250);
@@ -41,7 +41,7 @@ public Scene getScene() {
 
     left.getChildren().addAll(appName, tagline);
 
-    // 🔥 RIGHT SIDE (login form)
+   
     VBox form = new VBox(15);
     form.setAlignment(Pos.CENTER);
     form.setPadding(new Insets(40));

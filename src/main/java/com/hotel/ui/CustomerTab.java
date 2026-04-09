@@ -24,7 +24,7 @@ public class CustomerTab extends BorderPane {
         Label title = new Label("Customer Management");
         title.getStyleClass().add("page-title");
 
-        // Form
+       
         TextField nameField = new TextField();
         nameField.setPromptText("Name");
         nameField.getStyleClass().add("form-input");
@@ -53,7 +53,7 @@ public class CustomerTab extends BorderPane {
         form.setPrefWidth(320);
         form.getChildren().addAll(title, nameField, phoneField, emailField, addressField, addBtn, message);
 
-        // Table
+      
         table = new TableView<>();
 
         TableColumn<Customer, Integer> idCol = new TableColumn<>("ID");
@@ -68,7 +68,7 @@ public class CustomerTab extends BorderPane {
         table.getColumns().addAll(idCol, nameCol, phoneCol);
         refreshTable();
 
-        // Zebra rows + hover (UI-only)
+       
         table.setRowFactory(t -> new TableRow<>() {
             @Override
             protected void updateItem(Customer item, boolean empty) {
@@ -79,7 +79,7 @@ public class CustomerTab extends BorderPane {
             }
         });
 
-        // Search
+       
         TextField searchField = new TextField();
         searchField.setPromptText("Search by name...");
         searchField.getStyleClass().add("form-input");
@@ -125,7 +125,7 @@ root.getStyleClass().add("page-background");
 Label subtitle = new Label("Manage customer records");
 subtitle.getStyleClass().add("page-subtitle");
 
-// Wrap form in proper card
+
 VBox formCard = new VBox(12);
 formCard.getStyleClass().add("card");
 formCard.setMaxWidth(500);
@@ -134,13 +134,11 @@ formCard.getChildren().addAll(
         nameField, phoneField, emailField, addressField, addBtn, message
 );
 
-// Table card already exists → reuse
 VBox tableCard = new VBox(12);
 tableCard.getStyleClass().add("card");
 tableCard.getChildren().addAll(searchField, table);
 VBox.setVgrow(table, Priority.ALWAYS);
 
-// Layout like RoomTab
 root.getChildren().addAll(
         title,
         subtitle,

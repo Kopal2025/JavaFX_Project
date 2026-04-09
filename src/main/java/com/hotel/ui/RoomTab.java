@@ -28,7 +28,7 @@ public class RoomTab extends BorderPane {
         root.setPadding(new Insets(28));
         root.setStyle("-fx-background-color: #f1f5f9;");
 
-        // ── Title ─────────────────────────────────────
+       
         Label title = new Label("Room Management");
         title.setStyle(
             "-fx-font-size: 22px;" +
@@ -43,7 +43,7 @@ public class RoomTab extends BorderPane {
 
         VBox titleBox = new VBox(4, title, subtitle);
 
-        // ── Add Room Form Card ─────────────────────────
+       
         VBox formCard = new VBox(16);
         formCard.setPadding(new Insets(20));
         formCard.setStyle(
@@ -61,26 +61,26 @@ public class RoomTab extends BorderPane {
             "-fx-text-fill: #1e293b;"
         );
 
-        // Row 1 — Room number + Type
+       
         GridPane grid = new GridPane();
         grid.setHgap(16);
         grid.setVgap(14);
 
         ColumnConstraints labelCol = new ColumnConstraints();
-        labelCol.setPrefWidth(110);
+        labelCol.setPrefWidth(180);
         ColumnConstraints fieldCol = new ColumnConstraints();
         fieldCol.setHgrow(Priority.ALWAYS);
         grid.getColumnConstraints().addAll(
             labelCol, fieldCol, labelCol, fieldCol
         );
 
-        // Room Number
+       
         Label numLbl = makeFormLabel("Room Number");
         TextField roomNumField = makeInput("e.g. 305");
         grid.add(numLbl, 0, 0);
         grid.add(roomNumField, 1, 0);
 
-        // Room Type
+        
         Label typeLbl = makeFormLabel("Room Type");
         ComboBox<RoomType> typeCombo = new ComboBox<>(
             FXCollections.observableArrayList(RoomType.values())
@@ -91,19 +91,19 @@ public class RoomTab extends BorderPane {
         grid.add(typeLbl, 2, 0);
         grid.add(typeCombo, 3, 0);
 
-        // Custom Price
+        
         Label priceLbl = makeFormLabel("Custom Price");
         TextField priceField = makeInput("Leave blank for default");
         grid.add(priceLbl, 0, 1);
         grid.add(priceField, 1, 1);
 
-        // Description
+        
         Label descLbl = makeFormLabel("Description");
         TextField descField = makeInput("e.g. Sea view, AC");
         grid.add(descLbl, 2, 1);
         grid.add(descField, 3, 1);
 
-        // Price preview
+       
         Label pricePreview = new Label("");
         pricePreview.setStyle(
             "-fx-text-fill: #4f46e5;" +
@@ -111,7 +111,7 @@ public class RoomTab extends BorderPane {
             "-fx-font-weight: bold;"
         );
 
-        // Buttons + message
+       
         Button addBtn = makeBtn("Add Room", "#4f46e5");
         Button clearBtn = makeBtn("Clear", "#64748b");
         Label msgLabel = new Label("");
@@ -126,7 +126,7 @@ public class RoomTab extends BorderPane {
             formTitle, grid, pricePreview, btnRow
         );
 
-        // ── Filter / Search Bar ───────────────────────
+        
         HBox filterBar = new HBox(10);
         filterBar.setAlignment(Pos.CENTER_LEFT);
         filterBar.setPadding(new Insets(4, 0, 4, 0));
@@ -163,7 +163,7 @@ public class RoomTab extends BorderPane {
             bookedBtn, sortPrice, sortNum, countLabel
         );
 
-        // ── Table ─────────────────────────────────────
+       
         tableView = buildTable();
         VBox.setVgrow(tableView, Priority.ALWAYS);
         refreshTable();
@@ -171,9 +171,7 @@ public class RoomTab extends BorderPane {
             masterList.size() + " rooms"
         );
 
-        // ── Events ────────────────────────────────────
-
-        // Price preview on type select
+        
         typeCombo.setOnAction(e -> {
             RoomType t = typeCombo.getValue();
             if (t == null) return;
@@ -213,7 +211,7 @@ public class RoomTab extends BorderPane {
             }
         );
 
-        // Real time search
+        
         searchField.textProperty().addListener(
             (obs, o, n) -> {
                 filterTable(n);
@@ -223,7 +221,7 @@ public class RoomTab extends BorderPane {
             }
         );
 
-        // Add room
+       
         addBtn.setOnAction(e -> {
             msgLabel.setStyle(
                 "-fx-font-size: 12px;" +
@@ -355,7 +353,7 @@ public class RoomTab extends BorderPane {
         return root;
     }
 
-    // ── Build the table ───────────────────────────
+    
     @SuppressWarnings("unchecked")
     private TableView<Room> buildTable() {
         TableView<Room> tv = new TableView<>();
@@ -372,7 +370,7 @@ public class RoomTab extends BorderPane {
             new Label("No rooms found.")
         );
 
-        // Room No column
+       
         TableColumn<Room, Integer> numCol =
             new TableColumn<>("Room No.");
         numCol.setCellValueFactory(
@@ -382,13 +380,13 @@ public class RoomTab extends BorderPane {
             "-fx-alignment: CENTER_LEFT;"
         );
 
-        // Type column — shows just "Single Room"
+       
         TableColumn<Room, RoomType> typeCol =
             new TableColumn<>("Type");
         typeCol.setCellValueFactory(
             new PropertyValueFactory<>("roomType")
         );
-        // Custom cell so it shows displayName only
+       
         typeCol.setCellFactory(col ->
             new TableCell<>() {
                 @Override
@@ -408,7 +406,7 @@ public class RoomTab extends BorderPane {
             }
         );
 
-        // Description column
+       
         TableColumn<Room, String> descCol =
             new TableColumn<>("Description");
         descCol.setCellValueFactory(
@@ -432,7 +430,7 @@ public class RoomTab extends BorderPane {
             }
         );
 
-        // Price column
+        
         TableColumn<Room, Double> priceCol =
             new TableColumn<>("Price / Night");
         priceCol.setCellValueFactory(
@@ -457,7 +455,7 @@ public class RoomTab extends BorderPane {
             }
         );
 
-        // Status column with colored badge
+        
         TableColumn<Room, Boolean> statusCol =
             new TableColumn<>("Status");
         statusCol.setCellValueFactory(
@@ -499,7 +497,7 @@ public class RoomTab extends BorderPane {
                     setGraphic(badge);
                     setText(null);
 
-                    // Color whole row
+                    
                     if (getTableRow() != null) {
                         getTableRow().setStyle(
                             avail
@@ -516,7 +514,7 @@ public class RoomTab extends BorderPane {
             priceCol, statusCol
         );
 
-        // Style alternating rows
+       
         tv.setRowFactory(t -> new TableRow<>() {
             @Override
             protected void updateItem(
@@ -543,7 +541,7 @@ public class RoomTab extends BorderPane {
         return tv;
     }
 
-    // ── Helpers ───────────────────────────────────
+   
 
     private void filterTable(String query) {
         if (query == null || query.trim().isEmpty()) {

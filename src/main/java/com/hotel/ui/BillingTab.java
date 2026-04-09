@@ -59,9 +59,17 @@ public class BillingTab extends BorderPane {
         TableColumn<Booking, String> amountCol = new TableColumn<>("Amount");
         amountCol.setCellValueFactory(data -> new javafx.beans.property.SimpleStringProperty(String.format("Rs %.2f", data.getValue().getGrandTotal())));
 
-        table.getColumns().addAll(idCol, customerCol, roomCol, amountCol);
+        TableColumn<Booking, String> paymentCol = new TableColumn<>("Payment");
 
-        // Zebra + active status highlight (UI-only)
+paymentCol.setCellValueFactory(cell ->
+    new javafx.beans.property.SimpleStringProperty(
+        cell.getValue().getPaymentMethod()
+    )
+);
+
+        table.getColumns().addAll(idCol, customerCol, roomCol, amountCol, paymentCol);
+
+       
         table.setRowFactory(t -> new TableRow<>() {
             @Override
             protected void updateItem(Booking item, boolean empty) {
@@ -94,7 +102,7 @@ title.getStyleClass().add("page-title");
 Label subtitle = new Label("View revenue and booking insights");
 subtitle.getStyleClass().add("page-subtitle");
 
-// ── STATS CARD ─────────────────────
+
 HBox statsRow = new HBox(20);
 
 VBox revenueCard = new VBox(8,
@@ -111,11 +119,11 @@ occupancyCard.getStyleClass().add("card");
 
 statsRow.getChildren().addAll(revenueCard, occupancyCard);
 
-// ── TABLE CARD ─────────────────────
+
 
 tableCard.getStyleClass().add("card");
 
-// ── FINAL LAYOUT ───────────────────
+
 root.getChildren().addAll(
         title,
         subtitle,
